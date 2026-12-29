@@ -1,0 +1,650 @@
+// ============================================================================
+// MLA CONNECT — Bilingual Dictionary (English & Tamil)
+// Every UI label, button, heading, message and error comes from this file.
+// Selected language is persisted in localStorage under 'mla_connect_lang'.
+// ============================================================================
+
+const STORAGE_KEY = 'mla_connect_lang';
+
+const STRINGS = {
+  en: {
+    appName: 'MLA CONNECT',
+    tagline: 'Your Constituency, Your Voice',
+    constituencyLabel: 'Sample Constituency',
+    citizenPortal: 'Citizen Portal',
+    sampleBadge: 'Sample',
+    back: 'Back',
+    switchLangBtn: 'தமிழ்',
+    switchLangAria: 'Switch language to Tamil',
+    offlineMsg: 'You are offline. Some features need an internet connection.',
+    loading: 'Loading…',
+
+    // Bottom navigation
+    navHome: 'Home',
+    navComplaints: 'Complaints',
+    navHelp: 'Help',
+    navProfile: 'Profile',
+
+    // Splash / Login screen (Phase 2: Firebase Phone OTP + Registration)
+    signInTitle: 'Citizen Sign In',
+    signInDesc: 'Enter your 10-digit mobile number to receive a one-time password.',
+    mobileLabel: 'Mobile Number',
+    mobilePlaceholder: '9876543210',
+    sendOtp: 'Send OTP',
+    sendingOtp: 'Sending OTP…',
+    previewHomeBtn: 'Continue as Guest',
+    privacyNote: 'Your mobile number is used only for complaint updates and constituency alerts.',
+    loginPhaseNote: 'Firebase is not configured yet. Add your Web App firebaseConfig in js/firebase-config.js, or use Local Test Mode below.',
+    demoBadge: 'DEMO',
+    tryDemoBtn: 'Test Login Locally (OTP: 123456)',
+    demoModeNotice: 'Local Test Mode active: data is stored only on this browser. Sample OTP is 123456.',
+    otpStepTitle: 'Verify OTP',
+    otpStepDesc: 'Enter the 6-digit code sent to {phone}.',
+    otpLabel: '6-Digit OTP',
+    otpPlaceholder: '123456',
+    verifyOtpBtn: 'Verify & Continue',
+    verifyingOtp: 'Verifying…',
+    changeNumberBtn: 'Change Number',
+    resendOtpBtn: 'Resend OTP',
+    resendCountdown: 'Resend OTP in {s}s',
+    otpSentToast: 'OTP sent successfully.',
+    otpError: 'Please enter the 6-digit OTP.',
+    wrongDemoOtpError: 'Incorrect demo OTP. Use 123456 for Local Test Mode.',
+    registerTitle: 'Complete Your Profile',
+    completeProfileDesc: 'Tell us your name and village so the MLA office can reach you about your complaints.',
+    fullNameLabel: 'Full Name',
+    fullNamePlaceholder: 'Enter your full name',
+    villageLabel: 'Village / Ward',
+    villagePlaceholder: 'e.g., Periyar Nagar (Ward 12)',
+    createAccountBtn: 'Save & Continue',
+    savingProfile: 'Saving…',
+    nameError: 'Please enter your name (at least 2 characters).',
+    villageError: 'Please enter your village or ward name.',
+    mobileError: 'Please enter a valid 10-digit Indian mobile number.',
+    authGenericError: 'Could not complete sign-in. Please check your connection and try again.',
+    firebaseMissingError: 'Firebase keys are not configured yet. Use Local Test Mode or update js/firebase-config.js.',
+    welcomeCitizenNamed: 'Vanakkam, {name}',
+    signInPromptBtn: 'Sign In with Mobile OTP',
+    accountCreatedToast: 'Profile saved. Welcome to MLA CONNECT!',
+
+    // Home screen
+    welcomeGreeting: 'Vanakkam, Citizen',
+    welcomeLocation: 'Sample Village · Sample Ward',
+    alertTitle: 'Emergency Alert',
+    alertTag: 'SAMPLE',
+    alertSampleBody: 'Sample notice: Heavy rain relief updates will appear here once supplied by the MLA office.',
+    servicesTitle: 'Citizen Services',
+
+    // 8 Home tiles
+    tileRegister: 'Register Complaint',
+    tileTrack: 'Track Complaint',
+    tileSchemes: 'Government Schemes',
+    tileAnnouncements: 'Announcements',
+    tileWorks: 'Development Works',
+    tileContact: 'Contact MLA',
+    tileAssistant: 'AI Assistant',
+    tileProfile: 'My Profile',
+
+    // Screen titles
+    titleComplaints: 'Complaints',
+    titleRegister: 'Register Complaint',
+    titleTrack: 'Track Complaint',
+    titleSchemes: 'Government Schemes',
+    titleAnnouncements: 'Announcements',
+    titleWorks: 'Development Works',
+    titleHelp: 'Help & Support',
+    titleFaqs: 'Frequently Asked Questions',
+    titleContact: 'Contact MLA',
+    titleAssistant: 'AI Assistant',
+    titleProfile: 'My Profile',
+    titleAdmin: 'Staff Admin Portal',
+
+    // Complaints hub
+    complaintsHubIntro: 'File a new constituency issue or check updates on your submitted complaints.',
+    registerDesc: 'Submit road, water, light, school, hospital or sanitation issues with a photo.',
+    trackDesc: 'Enter your MLA-2026-XXXXXX ID to view status timeline and remarks.',
+    historyTitle: 'My Complaint History',
+    historyDesc: 'View all complaints filed from your mobile account.',
+
+    // Help hub
+    helpHubIntro: 'Get verified information from FAQs, the assistant, or contact the MLA office.',
+    assistantDesc: 'Ask questions in Tamil or English using verified app data.',
+    faqsDesc: 'Quick answers about complaint IDs, photos, and office services.',
+    contactDesc: 'View office details, call, email, or send a direct message.',
+
+    // Profile screen
+    profileSampleName: 'Citizen Name',
+    profileSampleMobile: 'Sign in to view your mobile number',
+    profileLanguageTitle: 'Language (English / தமிழ்)',
+    profileLanguageDesc: 'Switches the whole app instantly and remembers your choice.',
+    profilePrivacyBox: 'Only you and authorised MLA office staff can view your complaints and uploaded photos.',
+    profileAdminTitle: 'Staff Admin Portal',
+    profileAdminDesc: 'Authorised staff only (admin role checked server-side).',
+    profileLoginLink: 'Sign In / Register',
+    profileLoginLinkDesc: 'Verify your mobile number with OTP to manage complaints.',
+    profileRoleCitizen: 'Citizen',
+    profileRoleAdmin: 'Admin Staff',
+    editProfileTitle: 'Edit Profile',
+    editProfileBtn: 'Edit Profile',
+    saveChangesBtn: 'Save Changes',
+    cancelBtn: 'Cancel',
+    profileUpdatedToast: 'Profile updated successfully.',
+    logoutBtn: 'Logout',
+    logoutConfirm: 'Are you sure you want to log out?',
+    loggedOutToast: 'You have been logged out.',
+    guestProfileTitle: 'Not signed in',
+    guestProfileDesc: 'Sign in with your mobile OTP to access your profile and complaint history.',
+
+    // Status badges (sample reference)
+    statusPending: 'Pending',
+    statusProgress: 'In Progress',
+    statusResolved: 'Resolved',
+    statusPreviewLabel: 'Status badges preview:',
+
+    // Phase placeholder messages
+    phaseBadge: 'Scheduled Phase',
+    phaseComingSoonDesc: 'The screen shell, navigation, back button, and bilingual labels are ready. Live Firebase integration will be added in Phase {n}.',
+    goBackHome: 'Back to Home',
+    notFoundTitle: 'Page not found',
+    notFoundDesc: 'This screen does not exist. Return to Home to continue.',
+
+    // Basic sample FAQ teaser
+    faqQ1: 'What format is a Complaint ID?',
+    faqA1: 'Each complaint receives a unique ID such as MLA-2026-XXXXXX that never overwrites another complaint.',
+    faqQ2: 'Is there a photo size limit?',
+    faqA2: 'Yes. Photos are automatically compressed in your browser to under 500 KB before saving.',
+    faqQ3: 'How do I change the language?',
+    faqA3: 'Tap the Tamil / English button at the top right of any screen. Your choice is saved automatically.',
+    faqDisclaimer: 'Sample FAQs for Phase 1. Verified office timings and constituency FAQs will be added in Phase 6.',
+
+    // Toasts
+    langSwitchedToast: 'Language switched to English',
+
+    // Phase 3: Complaints
+    catRoad: 'Road',
+    catWater: 'Water',
+    catStreetLight: 'Street Light',
+    catSchool: 'School',
+    catHospital: 'Hospital',
+    catSanitation: 'Sanitation',
+    catOther: 'Other',
+    compNameLabel: 'Your Name',
+    compMobileLabel: 'Mobile Number',
+    compVillageLabel: 'Village / Ward',
+    compCategoryLabel: 'Category',
+    compDescLabel: 'Complaint Description',
+    compDescPlaceholder: 'Describe the issue and exact landmark so staff can locate it easily…',
+    compPhotoLabel: 'Photo (Optional)',
+    compPhotoChoose: 'Choose or take a photo',
+    compPhotoHint: 'Photos are automatically compressed under 500 KB before upload.',
+    compPhotoCompressed: 'Ready: {kb} KB (compressed)',
+    compPhotoRemove: 'Remove photo',
+    compPhotoError: 'Could not compress photo. Please try a smaller image.',
+    compSubmitBtn: 'Submit Complaint',
+    compSubmitting: 'Submitting…',
+    compDescError: 'Please describe the issue (at least 10 characters).',
+    compSuccessTitle: 'Complaint Submitted!',
+    compSuccessDesc: 'Save your unique Complaint ID below to track status updates anytime.',
+    compIdLabel: 'Your Complaint ID',
+    copyIdBtn: 'Copy ID',
+    idCopiedToast: 'Complaint ID copied!',
+    trackThisBtn: 'Track This Complaint',
+    fileAnotherBtn: 'Register Another',
+    trackInputLabel: 'Enter Complaint ID',
+    trackPlaceholder: 'MLA-2026-XXXXXX',
+    trackBtn: 'Track',
+    trackNotFound: 'No complaint found for that ID in your accessible records.',
+    trackSubmittedOn: 'Submitted {date}',
+    trackTimelineTitle: 'Status Timeline',
+    trackAwaiting: 'Awaiting update',
+    myHistoryEmpty: 'You have not submitted any complaints yet.',
+    registerFirstBtn: 'Register Your First Complaint',
+    viewPhotoLabel: 'Attached Photo',
+    demoStorageBanner: 'Demo mode: complaints are saved in this browser so you can test tracking and admin updates immediately.',
+
+    // Phase 4: Schemes, Announcements, Works, Contact MLA
+    tabTamilNadu: 'Tamil Nadu',
+    tabCentral: 'Central Govt',
+    searchSchemesPlaceholder: 'Search schemes…',
+    schemesEmpty: 'No matching schemes found.',
+    schemeViewDetails: 'View Eligibility & Apply',
+    schemeToVerify: 'To be verified',
+    schemeEligibility: 'Eligibility',
+    schemeDocuments: 'Required Documents',
+    schemeHowToApply: 'How to Apply',
+    schemeOfficialSite: 'Open Official Website',
+    schemeVerifiedOn: 'Last verified: {date}',
+    schemeDisclaimer: 'Details marked "To be verified" must be confirmed on the official government website before applying.',
+
+    filterAll: 'All',
+    annEmergency: 'Emergency Alerts',
+    annMlaNews: 'MLA News',
+    annMeetings: 'Public Meetings',
+    annImportant: 'Important News',
+    annUpdates: 'Constituency Updates',
+    announcementsEmpty: 'No announcements in this category.',
+
+    workRoads: 'Roads',
+    workWater: 'Drinking Water',
+    workLights: 'Street Lights',
+    workSchools: 'Schools',
+    workHospitals: 'Hospitals',
+    workProgress: 'Progress',
+    workUpdated: 'Updated: {date}',
+    workBefore: 'Before',
+    workAfter: 'After',
+    workPhotoPending: 'Photo to be uploaded',
+    worksEmpty: 'No development works listed in this category.',
+
+    mlaSampleBadge: 'Placeholder Details — Replace Before Launch',
+    mlaNamePlaceholder: '[MLA Name — To be filled]',
+    mlaRoleLabel: 'Member of Legislative Assembly',
+    mlaAddressPlaceholder: '[Constituency Office Address — To be filled]',
+    mlaPhonePlaceholder: '+91-00000-00000',
+    mlaEmailPlaceholder: 'office@example.gov.in',
+    callOfficeBtn: 'Call Office',
+    emailOfficeBtn: 'Email',
+    sendMessageTitle: 'Send a Direct Message',
+    msgSubjectLabel: 'Subject',
+    msgSubjectPlaceholder: 'e.g., Request for ward meeting',
+    msgBodyLabel: 'Your Message',
+    msgBodyPlaceholder: 'Write your message to the MLA office…',
+    msgSendBtn: 'Send Message',
+    msgSentToast: 'Message sent to the MLA office.',
+    msgError: 'Please enter a subject and a message (at least 5 characters).',
+    msgSignInRequired: 'Please sign in first to send a direct message.',
+
+    // Phase 5: Admin Dashboard
+    adminTabComplaints: 'Complaints',
+    adminTabUpdates: 'Updates',
+    adminTabMessages: 'Messages',
+    adminAccessDeniedTitle: 'Admin Access Only',
+    adminAccessDeniedDesc: 'This portal is restricted to authorised MLA office staff. Your account role is checked by database Row Level Security.',
+    adminDemoPreviewBtn: 'Open Demo Staff Preview',
+    adminDemoBanner: 'Demo Staff Mode: status updates and new announcements apply immediately in this browser.',
+    adminFilterStatus: 'Filter Status',
+    adminUpdateStatus: 'Update Status',
+    adminRemarkLabel: 'Staff Remark',
+    adminRemarkPlaceholder: 'Enter action taken or next update date…',
+    adminRemarkError: 'Please enter a short remark for the citizen.',
+    adminSaveStatusBtn: 'Save Status',
+    adminStatusSavedToast: 'Status updated and added to citizen history.',
+    adminNoComplaints: 'No complaints match this filter.',
+    adminAddAnnouncement: 'Add Announcement',
+    adminAddWork: 'Add Development Work',
+    adminAddScheme: 'Add Scheme',
+    adminTypeLabel: 'Type',
+    adminTitleEn: 'Title (English)',
+    adminTitleTa: 'Title (Tamil)',
+    adminBodyEn: 'Details (English)',
+    adminBodyTa: 'Details (Tamil)',
+    adminVillageEn: 'Village / Ward (English)',
+    adminVillageTa: 'Village / Ward (Tamil)',
+    adminProgressLabel: 'Progress (%)',
+    adminOfficialUrlLabel: 'Official Website URL',
+    adminLevelLabel: 'Level',
+    adminSaveItemBtn: 'Save Item',
+    adminDeleteBtn: 'Delete',
+    adminSavedToast: 'Content saved successfully.',
+    adminDeletedToast: 'Item removed.',
+    adminNoMessages: 'No citizen messages yet.',
+
+    // Phase 6: AI Assistant & PWA
+    aiVerifiedBanner: 'Answers strictly from verified app data and FAQs. Politically neutral.',
+    aiWelcome: 'Vanakkam! Ask me how to register a complaint, track status, check photo limits, or find government scheme links.',
+    aiInputPlaceholder: 'Ask a question…',
+    aiSendAria: 'Send message',
+    aiTyping: 'Typing…',
+    aiChip1: 'How to track complaint?',
+    aiChip2: 'Photo size limit?',
+    aiChip3: 'Government schemes?',
+    aiChip4: 'Emergency alerts?',
+    aiChip5: 'Contact MLA office?',
+    aiFallback: 'I do not have a verified answer for that yet. Please check the official government website or contact the MLA office directly through Help → Contact MLA.',
+    installAppBtn: 'Install App on Phone',
+    installAppDesc: 'Add MLA CONNECT to your home screen for quick access.',
+    installAppHint: 'Use your browser menu → "Add to Home screen" to install.'
+  },
+
+  ta: {
+    appName: 'MLA CONNECT',
+    tagline: 'உங்கள் தொகுதி, உங்கள் குரல்',
+    constituencyLabel: 'மாதிரித் தொகுதி',
+    citizenPortal: 'குடிமக்கள் தளம்',
+    sampleBadge: 'மாதிரி',
+    back: 'பின்செல்',
+    switchLangBtn: 'English',
+    switchLangAria: 'மொழியை ஆங்கிலத்திற்கு மாற்றவும்',
+    offlineMsg: 'இணைய இணைப்பு இல்லை. சில வசதிகளுக்கு இணையம் தேவை.',
+    loading: 'ஏற்றப்படுகிறது…',
+
+    // Bottom navigation
+    navHome: 'முகப்பு',
+    navComplaints: 'புகார்கள்',
+    navHelp: 'உதவி',
+    navProfile: 'சுயவிவரம்',
+
+    // Splash / Login screen (Phase 2: Firebase Phone OTP + Registration)
+    signInTitle: 'குடிமக்கள் உள்நுழைவு',
+    signInDesc: 'ஒருமுறை கடவுச்சொல் (OTP) பெற உங்கள் 10 இலக்க கைபேசி எண்ணை உள்ளிடவும்.',
+    mobileLabel: 'கைபேசி எண்',
+    mobilePlaceholder: '9876543210',
+    sendOtp: 'OTP அனுப்புக',
+    sendingOtp: 'OTP அனுப்பப்படுகிறது…',
+    previewHomeBtn: 'விருந்தினராகத் தொடரவும்',
+    privacyNote: 'உங்கள் கைபேசி எண் புகார் தகவல்கள் மற்றும் தொகுதி அறிவிப்புகளுக்கு மட்டுமே பயன்படுத்தப்படும்.',
+    loginPhaseNote: 'Firebase இன்னும் இணைக்கப்படவில்லை. js/firebase-config.js கோப்பில் உங்கள் firebaseConfig-ஐ சேர்க்கவும், அல்லது கீழே உள்ள உள்ளூர் சோதனை முறையைப் பயன்படுத்தவும்.',
+    demoBadge: 'மாதிரி',
+    tryDemoBtn: 'உள்ளூரில் சோதிக்க (OTP: 123456)',
+    demoModeNotice: 'உள்ளூர் சோதனை முறை: தகவல்கள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும். மாதிரி OTP: 123456.',
+    otpStepTitle: 'OTP சரிபார்ப்பு',
+    otpStepDesc: '{phone} எண்ணிற்கு அனுப்பப்பட்ட 6 இலக்கக் குறியீட்டை உள்ளிடவும்.',
+    otpLabel: '6 இலக்க OTP',
+    otpPlaceholder: '123456',
+    verifyOtpBtn: 'சரிபார்த்து தொடரவும்',
+    verifyingOtp: 'சரிபார்க்கப்படுகிறது…',
+    changeNumberBtn: 'எண்ணை மாற்ற',
+    resendOtpBtn: 'OTP மீண்டும் அனுப்புக',
+    resendCountdown: '{s} வினாடிகளில் மீண்டும் அனுப்பலாம்',
+    otpSentToast: 'OTP வெற்றிகரமாக அனுப்பப்பட்டது.',
+    otpError: 'சரியான 6 இலக்க OTP எண்ணை உள்ளிடவும்.',
+    wrongDemoOtpError: 'தவறான மாதிரி OTP. உள்ளூர் சோதனைக்கு 123456-ஐ உள்ளிடவும்.',
+    registerTitle: 'உங்கள் சுயவிவரத்தை நிறைவு செய்யுங்கள்',
+    completeProfileDesc: 'புகார் தகவல்களைத் தெரிவிக்க உங்கள் பெயர் மற்றும் கிராமத்தை உள்ளிடவும்.',
+    fullNameLabel: 'முழுப் பெயர்',
+    fullNamePlaceholder: 'உங்கள் முழுப் பெயரை உள்ளிடவும்',
+    villageLabel: 'கிராமம் / வார்டு',
+    villagePlaceholder: 'எ.கா., பெரியார் நகர் (வார்டு 12)',
+    createAccountBtn: 'சேமித்து தொடரவும்',
+    savingProfile: 'சேமிக்கப்படுகிறது…',
+    nameError: 'குறைந்தது 2 எழுத்துகளில் உங்கள் பெயரை உள்ளிடவும்.',
+    villageError: 'உங்கள் கிராமம் அல்லது வார்டு பெயரை உள்ளிடவும்.',
+    mobileError: 'சரியான 10 இலக்க இந்திய கைபேசி எண்ணை உள்ளிடவும்.',
+    authGenericError: 'உள்நுழைய முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',
+    firebaseMissingError: 'Firebase விவரங்கள் இன்னும் சேர்க்கப்படவில்லை. உள்ளூர் சோதனையைப் பயன்படுத்தவும்.',
+    welcomeCitizenNamed: 'வணக்கம், {name}',
+    signInPromptBtn: 'கைபேசி OTP மூலம் உள்நுழையவும்',
+    accountCreatedToast: 'சுயவிவரம் சேமிக்கப்பட்டது. MLA CONNECT-க்கு வரவேற்கிறோம்!',
+
+    // Home screen
+    welcomeGreeting: 'வணக்கம், குடிமகன்',
+    welcomeLocation: 'மாதிரி கிராமம் · மாதிரி வார்டு',
+    alertTitle: 'அவசர அறிவிப்பு',
+    alertTag: 'மாதிரி',
+    alertSampleBody: 'மாதிரி அறிவிப்பு: கனமழை மற்றும் நிவாரணத் தகவல்கள் சட்டமன்ற உறுப்பினர் அலுவலகம் வழங்கிய பின் இங்கே தோன்றும்.',
+    servicesTitle: 'குடிமக்கள் சேவைகள்',
+
+    // 8 Home tiles
+    tileRegister: 'புகார் பதிவு',
+    tileTrack: 'புகார் நிலை',
+    tileSchemes: 'அரசு திட்டங்கள்',
+    tileAnnouncements: 'அறிவிப்புகள்',
+    tileWorks: 'வளர்ச்சிப் பணிகள்',
+    tileContact: 'MLA தொடர்பு',
+    tileAssistant: 'AI உதவியாளர்',
+    tileProfile: 'என் சுயவிவரம்',
+
+    // Screen titles
+    titleComplaints: 'புகார்கள்',
+    titleRegister: 'புகார் பதிவு செய்க',
+    titleTrack: 'புகார் நிலையை அறிய',
+    titleSchemes: 'அரசு திட்டங்கள்',
+    titleAnnouncements: 'அறிவிப்புகள்',
+    titleWorks: 'வளர்ச்சிப் பணிகள்',
+    titleHelp: 'உதவி மற்றும் ஆதரவு',
+    titleFaqs: 'அடிக்கடி கேட்கப்படும் கேள்விகள்',
+    titleContact: 'MLA தொடர்பு கொள்ள',
+    titleAssistant: 'AI உதவியாளர்',
+    titleProfile: 'என் சுயவிவரம்',
+    titleAdmin: 'அலுவலக நிர்வாகத் தளம்',
+
+    // Complaints hub
+    complaintsHubIntro: 'புதிய தொகுதிப் புகாரைப் பதிவு செய்யவும் அல்லது பதிவு செய்த புகார்களின் நிலையைப் பார்க்கவும்.',
+    registerDesc: 'சாலை, குடிநீர், தெருவிளக்கு, பள்ளி, மருத்துவமனை, தூய்மை புகார்களைப் புகைப்படத்துடன் அனுப்பவும்.',
+    trackDesc: 'உங்கள் MLA-2026-XXXXXX எண்ணை உள்ளிட்டு புகார் நிலையைப் பார்க்கவும்.',
+    historyTitle: 'என் புகார் வரலாறு',
+    historyDesc: 'நீங்கள் பதிவு செய்த அனைத்து புகார்களையும் பார்க்கவும்.',
+
+    // Help hub
+    helpHubIntro: 'சரிபார்க்கப்பட்ட கேள்விகள், உதவியாளர் அல்லது MLA அலுவலகத்தின் மூலம் உதவி பெறுங்கள்.',
+    assistantDesc: 'தமிழ் அல்லது ஆங்கிலத்தில் சரிபார்க்கப்பட்ட தகவல்களைக் கேளுங்கள்.',
+    faqsDesc: 'புகார் எண், புகைப்பட அளவு மற்றும் சேவைகள் குறித்த விரைவுப் பதில்கள்.',
+    contactDesc: 'அலுவலக முகவரி, அழைப்பு, மின்னஞ்சல் அல்லது நேரடிச் செய்தி அனுப்பவும்.',
+
+    // Profile screen
+    profileSampleName: 'குடிமகன் பெயர்',
+    profileSampleMobile: 'உங்கள் எண்ணைப் பார்க்க உள்நுழையவும்',
+    profileLanguageTitle: 'மொழி (தமிழ் / English)',
+    profileLanguageDesc: 'முழு செயலியையும் உடனடியாக மாற்றி உங்கள் தேர்வை நினைவில் வைத்திருக்கும்.',
+    profilePrivacyBox: 'உங்கள் புகார்கள் மற்றும் புகைப்படங்களை நீங்களும் அங்கீகரிக்கப்பட்ட MLA அலுவலக ஊழியர்களும் மட்டுமே பார்க்க முடியும்.',
+    profileAdminTitle: 'அலுவலக நிர்வாகத் தளம்',
+    profileAdminDesc: 'அங்கீகரிக்கப்பட்ட ஊழியர்கள் மட்டும் (சேவையகத்தில் சரிபார்க்கப்படும்).',
+    profileLoginLink: 'உள்நுழை / பதிவு செய்',
+    profileLoginLinkDesc: 'புகார்களை நிர்வகிக்க OTP மூலம் உள்நுழையவும்.',
+    profileRoleCitizen: 'குடிமகன்',
+    profileRoleAdmin: 'நிர்வாக ஊழியர்',
+    editProfileTitle: 'சுயவிவரத்தைத் திருத்து',
+    editProfileBtn: 'திருத்து',
+    saveChangesBtn: 'மாற்றங்களைச் சேமி',
+    cancelBtn: 'ரத்து செய்',
+    profileUpdatedToast: 'சுயவிவரம் வெற்றிகரமாகப் புதுப்பிக்கப்பட்டது.',
+    logoutBtn: 'வெளியேறு',
+    logoutConfirm: 'நிச்சயமாக வெளியேற விரும்புகிறீர்களா?',
+    loggedOutToast: 'நீங்கள் வெளியேறிவிட்டீர்கள்.',
+    guestProfileTitle: 'உள்நுழையவில்லை',
+    guestProfileDesc: 'உங்கள் சுயவிவரம் மற்றும் புகார் வரலாற்றைப் பார்க்க கைபேசி OTP மூலம் உள்நுழையவும்.',
+
+    // Status badges (sample reference)
+    statusPending: 'நிலுவையில்',
+    statusProgress: 'நடைபெறுகிறது',
+    statusResolved: 'தீர்க்கப்பட்டது',
+    statusPreviewLabel: 'நிலை வில்லைகள் முன்னோட்டம்:',
+
+    // Phase placeholder messages
+    phaseBadge: 'திட்டமிடப்பட்ட நிலை',
+    phaseComingSoonDesc: 'திரை அமைப்பு, வழிசெலுத்தல், பின்செல் பொத்தான் மற்றும் இருமொழிச் சொற்கள் தயாராக உள்ளன. நேரடி Firebase செயல்பாடு நிலை {n}-ல் இணைக்கப்படும்.',
+    goBackHome: 'முகப்பிற்குச் செல்',
+    notFoundTitle: 'பக்கம் கிடைக்கவில்லை',
+    notFoundDesc: 'இந்தப் பக்கம் இல்லை. தொடர முகப்பிற்குத் திரும்பவும்.',
+
+    // Basic sample FAQ teaser
+    faqQ1: 'புகார் எண் எந்த வடிவத்தில் இருக்கும்?',
+    faqA1: 'ஒவ்வொரு புகாருக்கும் MLA-2026-XXXXXX போன்ற தனிப்பட்ட எண் வழங்கப்படும். அது மற்ற புகார்களை மாற்றி எழுதாது.',
+    faqQ2: 'புகைப்படத்திற்கு அளவு வரம்பு உள்ளதா?',
+    faqA2: 'ஆம். புகைப்படங்கள் சேமிப்பதற்கு முன் உங்கள் உலாவியிலேயே 500 KB-க்குள் சுருக்கப்படும்.',
+    faqQ3: 'மொழியை எப்படி மாற்றுவது?',
+    faqA3: 'எந்தத் திரையின் மேல் வலதுபுறத்திலும் உள்ள தமிழ் / English பொத்தானைத் தட்டவும். உங்கள் தேர்வு தானாகச் சேமிக்கப்படும்.',
+    faqDisclaimer: 'நிலை 1-க்கான மாதிரி கேள்விகள். சரிபார்க்கப்பட்ட அலுவலக நேரங்கள் மற்றும் கேள்விகள் நிலை 6-ல் சேர்க்கப்படும்.',
+
+    // Toasts
+    langSwitchedToast: 'மொழி தமிழுக்கு மாற்றப்பட்டது',
+
+    // Phase 3: Complaints
+    catRoad: 'சாலை',
+    catWater: 'குடிநீர்',
+    catStreetLight: 'தெருவிளக்கு',
+    catSchool: 'பள்ளி',
+    catHospital: 'மருத்துவமனை',
+    catSanitation: 'தூய்மை',
+    catOther: 'மற்றவை',
+    compNameLabel: 'உங்கள் பெயர்',
+    compMobileLabel: 'கைபேசி எண்',
+    compVillageLabel: 'கிராமம் / வார்டு',
+    compCategoryLabel: 'வகை',
+    compDescLabel: 'புகார் விவரம்',
+    compDescPlaceholder: 'பிரச்சனை மற்றும் சரியான அடையாள இடத்தைக் குறிப்பிடவும்…',
+    compPhotoLabel: 'புகைப்படம் (விருப்பத்திற்குரியது)',
+    compPhotoChoose: 'புகைப்படம் எடுக்க அல்லது தேர்வு செய்ய',
+    compPhotoHint: 'புகைப்படங்கள் சேமிப்பதற்கு முன் தானாக 500 KB-க்குள் சுருக்கப்படும்.',
+    compPhotoCompressed: 'தயார்: {kb} KB (சுருக்கப்பட்டது)',
+    compPhotoRemove: 'புகைப்படத்தை நீக்கு',
+    compPhotoError: 'புகைப்படத்தைச் சுருக்க முடியவில்லை. சிறிய படத்தைத் தேர்வு செய்யவும்.',
+    compSubmitBtn: 'புகார் சமர்ப்பி',
+    compSubmitting: 'சமர்ப்பிக்கப்படுகிறது…',
+    compDescError: 'குறைந்தது 10 எழுத்துகளில் புகார் விவரத்தை எழுதவும்.',
+    compSuccessTitle: 'புகார் பதிவு செய்யப்பட்டது!',
+    compSuccessDesc: 'நிலை தகவல்களைப் பார்க்க கீழே உள்ள புகார் எண்ணைச் சேமிக்கவும்.',
+    compIdLabel: 'உங்கள் புகார் எண்',
+    copyIdBtn: 'நகலெடு',
+    idCopiedToast: 'புகார் எண் நகலெடுக்கப்பட்டது!',
+    trackThisBtn: 'நிலையைப் பார்க்க',
+    fileAnotherBtn: 'மற்றொரு புகார்',
+    trackInputLabel: 'புகார் எண்ணை உள்ளிடவும்',
+    trackPlaceholder: 'MLA-2026-XXXXXX',
+    trackBtn: 'தேடு',
+    trackNotFound: 'இந்த எண்ணிற்கான புகார் கிடைக்கவில்லை.',
+    trackSubmittedOn: 'பதிவு தேதி: {date}',
+    trackTimelineTitle: 'புகார் நிலை வரலாறு',
+    trackAwaiting: 'புதுப்பிப்புக்காக காத்திருக்கிறது',
+    myHistoryEmpty: 'நீங்கள் இன்னும் புகார் எதுவும் பதிவு செய்யவில்லை.',
+    registerFirstBtn: 'முதல் புகாரைப் பதிவு செய்க',
+    viewPhotoLabel: 'இணைக்கப்பட்ட புகைப்படம்',
+    demoStorageBanner: 'மாதிரி முறை: புகார்கள் இந்த உலாவியில் சேமிக்கப்படும். கண்காணிப்பு மற்றும் நிர்வாக மாற்றங்களை உடனே சோதிக்கலாம்.',
+
+    // Phase 4: Schemes, Announcements, Works, Contact MLA
+    tabTamilNadu: 'தமிழ்நாடு',
+    tabCentral: 'மத்திய அரசு',
+    searchSchemesPlaceholder: 'திட்டங்களைத் தேடுக…',
+    schemesEmpty: 'பொருத்தமான திட்டங்கள் இல்லை.',
+    schemeViewDetails: 'தகுதி மற்றும் விண்ணப்ப விவரம்',
+    schemeToVerify: 'சரிபார்க்கப்பட வேண்டும்',
+    schemeEligibility: 'தகுதி',
+    schemeDocuments: 'தேவையான ஆவணங்கள்',
+    schemeHowToApply: 'விண்ணப்பிக்கும் முறை',
+    schemeOfficialSite: 'அதிகாரப்பூர்வ இணையதளம்',
+    schemeVerifiedOn: 'கடைசியாகச் சரிபார்க்கப்பட்டது: {date}',
+    schemeDisclaimer: '"சரிபார்க்கப்பட வேண்டும்" எனக் குறிக்கப்பட்ட விவரங்களை அதிகாரப்பூர்வ இணையதளத்தில் உறுதிப்படுத்தவும்.',
+
+    filterAll: 'அனைத்தும்',
+    annEmergency: 'அவசர அறிவிப்புகள்',
+    annMlaNews: 'MLA செய்திகள்',
+    annMeetings: 'பொதுக் கூட்டங்கள்',
+    annImportant: 'முக்கிய செய்திகள்',
+    annUpdates: 'தொகுதி தகவல்கள்',
+    announcementsEmpty: 'இந்தப் பிரிவில் அறிவிப்புகள் இல்லை.',
+
+    workRoads: 'சாலைகள்',
+    workWater: 'குடிநீர்',
+    workLights: 'தெருவிளக்குகள்',
+    workSchools: 'பள்ளிகள்',
+    workHospitals: 'மருத்துவமனைகள்',
+    workProgress: 'முன்னேற்றம்',
+    workUpdated: 'புதுப்பிப்பு: {date}',
+    workBefore: 'முன்பு',
+    workAfter: 'பின்பு',
+    workPhotoPending: 'புகைப்படம் சேர்க்கப்படும்',
+    worksEmpty: 'இந்தப் பிரிவில் பணிகள் இல்லை.',
+
+    mlaSampleBadge: 'மாதிரி விவரங்கள் — வெளியிடும் முன் மாற்றவும்',
+    mlaNamePlaceholder: '[MLA பெயர் — நிரப்பப்பட வேண்டும்]',
+    mlaRoleLabel: 'சட்டமன்ற உறுப்பினர்',
+    mlaAddressPlaceholder: '[அலுவலக முகவரி — நிரப்பப்பட வேண்டும்]',
+    mlaPhonePlaceholder: '+91-00000-00000',
+    mlaEmailPlaceholder: 'office@example.gov.in',
+    callOfficeBtn: 'அழைக்க',
+    emailOfficeBtn: 'மின்னஞ்சல்',
+    sendMessageTitle: 'நேரடிச் செய்தி அனுப்பவும்',
+    msgSubjectLabel: 'பொருள்',
+    msgSubjectPlaceholder: 'எ.கா., வார்டு கூட்டம் குறித்த கோரிக்கை',
+    msgBodyLabel: 'உங்கள் செய்தி',
+    msgBodyPlaceholder: 'MLA அலுவலகத்திற்கான செய்தியை எழுதவும்…',
+    msgSendBtn: 'செய்தி அனுப்பு',
+    msgSentToast: 'செய்தி MLA அலுவலகத்திற்கு அனுப்பப்பட்டது.',
+    msgError: 'பொருள் மற்றும் குறைந்தது 5 எழுத்து செய்தியை உள்ளிடவும்.',
+    msgSignInRequired: 'செய்தி அனுப்ப முதலில் உள்நுழையவும்.',
+
+    // Phase 5: Admin Dashboard
+    adminTabComplaints: 'புகார்கள்',
+    adminTabUpdates: 'புதுப்பிப்புகள்',
+    adminTabMessages: 'செய்திகள்',
+    adminAccessDeniedTitle: 'நிர்வாக அனுமதி மட்டும்',
+    adminAccessDeniedDesc: 'இந்தப் பக்கம் அங்கீகரிக்கப்பட்ட MLA அலுவலக ஊழியர்களுக்கு மட்டுமே. உங்கள் அனுமதி தரவுத்தளத்தில் சரிபார்க்கப்படும்.',
+    adminDemoPreviewBtn: 'மாதிரி நிர்வாகத் தளத்தைத் திற',
+    adminDemoBanner: 'மாதிரி நிர்வாக முறை: மாற்றங்கள் இந்த உலாவியில் உடனே புதுப்பிக்கப்படும்.',
+    adminFilterStatus: 'நிலை வடிகட்டி',
+    adminUpdateStatus: 'நிலையை மாற்று',
+    adminRemarkLabel: 'ஊழியர் குறிப்பு',
+    adminRemarkPlaceholder: 'எடுக்கப்பட்ட நடவடிக்கை அல்லது அடுத்த தேதி…',
+    adminRemarkError: 'குடிமக்களுக்கான சுருக்கமான குறிப்பை உள்ளிடவும்.',
+    adminSaveStatusBtn: 'நிலையைச் சேமி',
+    adminStatusSavedToast: 'நிலை புதுப்பிக்கப்பட்டு வரலாற்றில் சேர்க்கப்பட்டது.',
+    adminNoComplaints: 'இந்த வடிகட்டியில் புகார்கள் இல்லை.',
+    adminAddAnnouncement: 'அறிவிப்பு சேர்',
+    adminAddWork: 'வளர்ச்சிப் பணி சேர்',
+    adminAddScheme: 'திட்டம் சேர்',
+    adminTypeLabel: 'வகை',
+    adminTitleEn: 'தலைப்பு (ஆங்கிலம்)',
+    adminTitleTa: 'தலைப்பு (தமிழ்)',
+    adminBodyEn: 'விவரம் (ஆங்கிலம்)',
+    adminBodyTa: 'விவரம் (தமிழ்)',
+    adminVillageEn: 'கிராமம் / வார்டு (ஆங்கிலம்)',
+    adminVillageTa: 'கிராமம் / வார்டு (தமிழ்)',
+    adminProgressLabel: 'முன்னேற்றம் (%)',
+    adminOfficialUrlLabel: 'அதிகாரப்பூர்வ இணையதளம்',
+    adminLevelLabel: 'நிலை',
+    adminSaveItemBtn: 'சேமி',
+    adminDeleteBtn: 'நீக்கு',
+    adminSavedToast: 'தகவல் வெற்றிகரமாகச் சேமிக்கப்பட்டது.',
+    adminDeletedToast: 'நீக்கப்பட்டது.',
+    adminNoMessages: 'குடிமக்கள் செய்திகள் இன்னும் இல்லை.',
+
+    // Phase 6: AI Assistant & PWA
+    aiVerifiedBanner: 'சரிபார்க்கப்பட்ட செயலித் தரவு மற்றும் கேள்விகளிலிருந்து மட்டுமே பதில். அரசியல் நடுநிலை.',
+    aiWelcome: 'வணக்கம்! புகார் பதிவு, நிலை கண்காணிப்பு, புகைப்பட அளவு அல்லது அரசு திட்டங்கள் குறித்துக் கேளுங்கள்.',
+    aiInputPlaceholder: 'கேள்வியை உள்ளிடவும்…',
+    aiSendAria: 'செய்தி அனுப்பு',
+    aiTyping: 'தட்டச்சு செய்கிறது…',
+    aiChip1: 'புகார் நிலை பார்ப்பது எப்படி?',
+    aiChip2: 'புகைப்பட அளவு வரம்பு?',
+    aiChip3: 'அரசு திட்டங்கள்?',
+    aiChip4: 'அவசர அறிவிப்புகள்?',
+    aiChip5: 'MLA அலுவலகத் தொடர்பு?',
+    aiFallback: 'இதற்கு என்னிடம் சரிபார்க்கப்பட்ட பதில் இல்லை. அதிகாரப்பூர்வ இணையதளம் அல்லது உதவி → MLA தொடர்பு வழியாக விவரம் பெறவும்.',
+    installAppBtn: 'செயலியை நிறுவுக',
+    installAppDesc: 'விரைவாக அணுக முகப்புத் திரையில் MLA CONNECT-ஐச் சேர்க்கவும்.',
+    installAppHint: 'உலாவி மெனுவில் "Add to Home screen" என்பதைத் தேர்ந்தெடுக்கவும்.'
+  }
+};
+
+let currentLang = loadInitialLang();
+
+function loadInitialLang() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'ta' || saved === 'en') return saved;
+  } catch {
+    // Ignore storage errors (private browsing, etc.)
+  }
+  return 'en';
+}
+
+export function getLang() {
+  return currentLang;
+}
+
+export function setLang(lang) {
+  currentLang = lang === 'ta' ? 'ta' : 'en';
+  document.documentElement.lang = currentLang;
+  try {
+    localStorage.setItem(STORAGE_KEY, currentLang);
+  } catch {
+    // Ignore storage errors
+  }
+  return currentLang;
+}
+
+export function toggleLang() {
+  return setLang(currentLang === 'en' ? 'ta' : 'en');
+}
+
+/**
+ * Translate a key into the active language with optional {token} interpolation.
+ */
+export function t(key, vars = {}) {
+  const dict = STRINGS[currentLang] || STRINGS.en;
+  let value = dict[key] ?? STRINGS.en[key] ?? key;
+  for (const [k, v] of Object.entries(vars)) {
+    value = value.replaceAll(`{${k}}`, String(v));
+  }
+  return value;
+}

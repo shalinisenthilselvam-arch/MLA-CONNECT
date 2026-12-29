@@ -1,0 +1,20 @@
+{
+  "name": "MLA CONNECT — Your Constituency, Your Voice",
+  "short_name": "MLA CONNECT",
+  "description": "Mobile-first bilingual citizen portal for Tamil Nadu constituencies.",
+  "start_url": "./index.html#/home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F9FC",
+  "theme_color": "#0B4F9C",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

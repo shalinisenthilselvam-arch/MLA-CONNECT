@@ -1,0 +1,150 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isOwnerOfComplaint(complaintId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/complaints/$(complaintId))
+        && get(/databases/$(database)/documents/complaints/$(complaintId)).data.uid == request.auth.uid;
+    }
+
+    function isValidIndianMobile(m) {
+      return m is string && m.matches('^\\+91[6-9][0-9]{9}$');
+    }
+
+    function isValidCategory(c) {
+      return c in ['Road', 'Water', 'Street Light', 'School', 'Hospital', 'Sanitation', 'Other'];
+    }
+
+    // ------------------------------------------------------------------------
+    // users/{uid}
+    // Strict schema check + immutable role for non-admins.
+    // ------------------------------------------------------------------------
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'mobile', 'village', 'role', 'createdAt'])
+        && request.resource.data.role == 'citizen'
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 100
+        && request.resource.data.village is string
+        && request.resource.data.village.size() >= 2 && request.resource.data.village.size() <= 120
+        && isValidIndianMobile(request.resource.data.mobile);
+      allow update: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 100
+        && request.resource.data.village is string
+        && request.resource.data.village.size() >= 2 && request.resource.data.village.size() <= 120;
+      allow delete: if isAdmin();
+    }
+
+    // ------------------------------------------------------------------------
+    // complaints/{complaintId}
+    // Enforces ID pattern, category allowlist, field lengths & never overwrites.
+    // ------------------------------------------------------------------------
+    match /complaints/{complaintId} {
+      allow read: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isSignedIn()
+        && complaintId.matches('^MLA-2026-[A-Z0-9]{6}$')
+        && !exists(/databases/$(database)/documents/complaints/$(complaintId))
+        && request.resource.data.keys().hasOnly([
+          'uid', 'name', 'mobile', 'village', 'category', 'description',
+          'status', 'hasPhoto', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'Pending'
+        && isValidCategory(request.resource.data.category)
+        && isValidIndianMobile(request.resource.data.mobile)
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 100
+        && request.resource.data.village is string
+        && request.resource.data.village.size() >= 2 && request.resource.data.village.size() <= 120
+        && request.resource.data.description is string
+        && request.resource.data.description.size() >= 10 && request.resource.data.description.size() <= 1000
+        && request.resource.data.hasPhoto is bool;
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+
+      match /history/{historyId} {
+        allow read: if isOwnerOfComplaint(complaintId) || isAdmin();
+        allow create: if isAdmin()
+          || (
+            isOwnerOfComplaint(complaintId)
+            && request.resource.data.status == 'Pending'
+            && request.resource.data.remark is string
+            && request.resource.data.remark.size() <= 500
+          );
+        allow update, delete: if isAdmin();
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // complaintPhotos/{complaintId}
+    // Verifies actual base64 image data URI prefix and payload size (<= ~500 KB)
+    // so a client cannot spoof `sizeBytes`.
+    // ------------------------------------------------------------------------
+    match /complaintPhotos/{complaintId} {
+      allow read: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isSignedIn()
+        && !exists(/databases/$(database)/documents/complaintPhotos/$(complaintId))
+        && isOwnerOfComplaint(complaintId)
+        && request.resource.data.keys().hasOnly(['uid', 'image', 'sizeBytes', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.sizeBytes is int
+        && request.resource.data.sizeBytes > 0
+        && request.resource.data.sizeBytes <= 512000
+        && request.resource.data.image is string
+        && request.resource.data.image.size() <= 700000
+        && request.resource.data.image.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$');
+      allow update, delete: if isAdmin();
+    }
+
+    // ------------------------------------------------------------------------
+    // Public bilingual content collections (read by all, written by admins)
+    // ------------------------------------------------------------------------
+    match /schemes/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /announcements/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /works/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ------------------------------------------------------------------------
+    // messages/{id} (Contact MLA direct messages)
+    // ------------------------------------------------------------------------
+    match /messages/{id} {
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'sender_name', 'subject', 'body', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.sender_name is string
+        && request.resource.data.sender_name.size() <= 100
+        && request.resource.data.subject is string
+        && request.resource.data.subject.size() >= 1 && request.resource.data.subject.size() <= 120
+        && request.resource.data.body is string
+        && request.resource.data.body.size() >= 5 && request.resource.data.body.size() <= 1000;
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+  }
+}
